@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoZabor — живой мох и управляемый воздушный поток</title>
+  <meta name="description" content="EcoZabor — модуль с живым мхом, автоматическим поливом и управляемым воздушным трактом. Прототип v1 собран, версия v2 спроектирована, следующий этап — сравнительные испытания трёх режимов.">
+  <link rel="canonical" href="https://deepant1981-gif.github.io/ecozabor/">
+  <meta name="theme-color" content="#0d261c">
+  <meta name="color-scheme" content="light">
+
+  <!-- OpenGraph / соцсети -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="EcoZabor">
+  <meta property="og:title" content="EcoZabor — живой мох и управляемый воздушный поток">
+  <meta property="og:description" content="Прототип v1 собран: полив, датчики, электроника. Версия v2 с вентилятором спроектирована. Эффективность улавливания частиц предстоит измерить на стенде.">
+  <meta property="og:url" content="https://deepant1981-gif.github.io/ecozabor/">
+  <meta property="og:image" content="https://deepant1981-gif.github.io/ecozabor/images/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="EcoZabor: прототип мохового модуля и статус проекта">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Класс .js включает анимации появления; без JS контент виден сразу -->
+  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.ecozaborReady)document.documentElement.classList.remove('js')},3000)</script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<!-- ================= ШАПКА ================= -->
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="EcoZabor — в начало страницы">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#0d261c"/>
+        <path d="M8 22V10M13.3 22V10M18.7 22V10M24 22V10" stroke="#5f7f34" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M5 16h22" stroke="#b8f56b" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/>
+      </svg>
+      ECOZABOR
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+      <ul class="nav-list" lang="en">
+        <li><a href="#technology">Technology</a></li>
+        <li><a href="#prototype">Prototype</a></li>
+        <li><a href="#testing">Testing</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#applications">Applications</a></li>
+        <li><a href="#partnership">Partnership</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn btn--dark header-cta" href="#contact">Связаться</a>
+
+    <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню">
+      <span></span>
+    </button>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+
+<!-- ================= 1. HERO ================= -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="hero-brand">ECOZABOR</p>
+      <h1 id="hero-title">Живой мох. Управляемый поток. <span class="dim">Честная проверка.</span></h1>
+      <p class="lead">
+        EcoZabor — модуль с живым мхом, автоматическим поливом и управляемым воздушным трактом.
+        Проект исследует, может ли моховая кассета улавливать частицы из проходящего через неё воздуха.
+      </p>
+
+      <ul class="hero-status" aria-label="Статус проекта">
+        <li><span class="k">Prototype v1</span><span class="v is-done">Built</span></li>
+        <li><span class="k">Version v2</span><span class="v is-designed">Designed</span></li>
+        <li><span class="k">Testing</span><span class="v is-next">Next stage</span></li>
+      </ul>
+
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="#technology">
+          Как это работает
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="#partnership">Предложить партнёрство</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <figure class="hero-photo">
+        <picture>
+          <source srcset="images/prototype-front.webp" type="image/webp">
+          <img src="images/prototype-front.jpg" width="819" height="446" fetchpriority="high"
+               alt="Прототип EcoZabor v1 на столе: чёрный корпус с решёткой, внутри ячейки с живым мхом, слева блок управления с дисплеем, справа выдвинутая моховая кассета">
+        </picture>
+        <span class="hero-tag"><i></i>Prototype v1 · built</span>
+        <figcaption>
+          <span>Прототип v1 · 2024</span>
+          <span>Реальное фото, не рендер</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= МАНИФЕСТ ================= -->
+<section class="manifesto" aria-label="Позиция проекта">
+  <div class="container">
+    <p class="eyebrow reveal">Позиция проекта</p>
+    <blockquote class="reveal">
+      <p>Мы не утверждаем, что технология работает. <span class="soft">Мы построили первый прототип и создаём систему, на которой это можно корректно проверить.</span></p>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ================= 2. ИДЕЯ ================= -->
+<section class="section section--tight" id="idea" aria-labelledby="idea-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Idea</p>
+      <h2 class="h2" id="idea-title">Не рядом с зеленью, а сквозь неё</h2>
+    </div>
+
+    <div class="grid-2">
+      <article class="card compare-card reveal">
+        <span class="label">Обычная зелёная стена</span>
+        <div class="compare-visual">
+          <svg viewBox="0 0 360 170" role="img" aria-label="Схема: воздух проходит вдоль зелёной стены и не проходит через растения">
+            <rect x="20" y="118" width="320" height="30" rx="6" fill="#dfe8d0"/>
+            <g fill="#87a85a">
+              <circle cx="40" cy="126" r="7"/><circle cx="62" cy="133" r="8"/><circle cx="88" cy="125" r="7"/><circle cx="112" cy="134" r="8"/>
+              <circle cx="138" cy="126" r="7"/><circle cx="162" cy="133" r="8"/><circle cx="188" cy="125" r="7"/><circle cx="212" cy="134" r="8"/>
+              <circle cx="238" cy="126" r="7"/><circle cx="262" cy="133" r="8"/><circle cx="288" cy="125" r="7"/><circle cx="314" cy="133" r="8"/>
+            </g>
+            <g stroke="#6b746c" stroke-width="2.2" fill="none" stroke-linecap="round">
+              <path class="flow-dash--slow" d="M20 40H330"/>
+              <path class="flow-dash--slow" d="M20 66H330"/>
+              <path class="flow-dash--slow" d="M20 92H330"/>
+            </g>
+            <g fill="#6b746c"><path d="M332 34l10 6-10 6z"/><path d="M332 60l10 6-10 6z"/><path d="M332 86l10 6-10 6z"/></g>
+          </svg>
+        </div>
+        <p>Воздух проходит <strong>рядом</strong> с растениями. Расход через зелень не задан и не измеряется.</p>
+      </article>
+
+      <article class="card compare-card compare-card--accent reveal" data-delay="1">
+        <span class="label">EcoZabor · концепция</span>
+        <div class="compare-visual">
+          <svg viewBox="0 0 360 170" role="img" aria-label="Схема: вентилятор протягивает воздух сквозь моховую кассету в герметичный канал">
+            <g stroke="#b8f56b" stroke-width="2.2" fill="none" stroke-linecap="round">
+              <path class="flow-dash" d="M16 52H250"/>
+              <path class="flow-dash" d="M16 85H250"/>
+              <path class="flow-dash" d="M16 118H250"/>
+            </g>
+            <rect x="118" y="26" width="56" height="118" rx="6" fill="#1b4332" fill-opacity="0.9" stroke="#5f7f34"/>
+            <g fill="#87a85a">
+              <circle cx="132" cy="42" r="7"/><circle cx="158" cy="48" r="8"/><circle cx="136" cy="68" r="8"/><circle cx="160" cy="80" r="7"/>
+              <circle cx="132" cy="96" r="7"/><circle cx="157" cy="110" r="8"/><circle cx="134" cy="126" r="7"/><circle cx="160" cy="134" r="6"/>
+            </g>
+            <rect x="236" y="30" width="74" height="110" rx="8" fill="none" stroke="#8a9c8c" stroke-width="1.5"/>
+            <g transform="translate(273 85)">
+              <circle r="24" fill="#0d261c" stroke="#b8f56b" stroke-width="1.5"/>
+              <g class="fan-spin" fill="#b8f56b">
+                <path d="M0 0C4-12 12-14 14-8S6 0 0 0Z"/><path d="M0 0C12 4 14 12 8 14S0 6 0 0Z"/>
+                <path d="M0 0C-4 12-12 14-14 8S-6 0 0 0Z"/><path d="M0 0C-12-4-14-12-8-14S0-6 0 0Z"/>
+              </g>
+            </g>
+            <path class="flow-dash" d="M310 85H346" stroke="#b8f56b" stroke-width="2.2" fill="none"/>
+            <path d="M344 79l10 6-10 6z" fill="#b8f56b"/>
+          </svg>
+        </div>
+        <p>Воздух принудительно проходит <strong>через</strong> моховую кассету при заданном и измеряемом расходе.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. HOW IT WORKS ================= -->
+<section class="section section--alt" id="technology" data-nav="technology" aria-labelledby="tech-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">How it works</p>
+      <h2 class="h2" id="tech-title">Два контура: воздух и вода</h2>
+      <p class="lead">Воздушный контур спроектирован для версии v2. Водяной контур уже работает в прототипе v1.</p>
+    </div>
+
+    <ol class="flow reveal" aria-label="Путь воздуха через модуль">
+      <li>
+        <span class="node" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11h15a4 4 0 1 0-4-4M4 17h21a4 4 0 1 1-4 4M4 23h9"/></svg></span>
+        <span class="code">AIR IN</span>
+        <strong>Воздух на входе</strong>
+        <small>Втягивается вентилятором из помещения</small>
+      </li>
+      <li>
+        <span class="node" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="22" height="22" rx="4"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><circle cx="20" cy="12" r="2.5" fill="currentColor"/><circle cx="12" cy="20" r="2.5" fill="currentColor"/><circle cx="20" cy="20" r="2.5" fill="currentColor"/></svg></span>
+        <span class="code">MOSS CASSETTE</span>
+        <strong>Моховая кассета</strong>
+        <small>Живой мох, вынимается целиком</small>
+      </li>
+      <li>
+        <span class="node" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M16 4c5 6.5 8 11 8 15a8 8 0 1 1-16 0c0-4 3-8.5 8-15Z"/><path d="M12 20a4 4 0 0 0 4 4" stroke-linecap="round"/></svg></span>
+        <span class="code">MOISTURE LAYER</span>
+        <strong>Влагоудерживающий слой</strong>
+        <small>Губка держит влагу у мха</small>
+      </li>
+      <li>
+        <span class="node" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="24" height="12" rx="3"/><path d="M9 16h14M19 13l3 3-3 3"/></svg></span>
+        <span class="code">SEALED CHANNEL</span>
+        <strong>Герметичный канал</strong>
+        <small>Воздух не обходит мох через щели</small>
+      </li>
+      <li>
+        <span class="node" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="12"/><path d="M16 16c2-6 7-7 8-4s-4 4-8 4Zm0 0c-2 6-7 7-8 4s4-4 8-4Z" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="2" fill="currentColor"/></svg></span>
+        <span class="code">FAN</span>
+        <strong>Вентилятор</strong>
+        <small>Задаёт расход воздуха</small>
+      </li>
+      <li>
+        <span class="node" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 26V7m-7 7 7-7 7 7"/></svg></span>
+        <span class="code">AIR OUT</span>
+        <strong>Воздух на выходе</strong>
+        <small>Выбрасывается через верхнюю грань</small>
+      </li>
+    </ol>
+
+    <div class="tech-panels">
+      <article class="card reveal">
+        <div class="panel-head">
+          <h3>Воздушный тракт</h3>
+          <span class="chip chip--designed">v2 · designed</span>
+        </div>
+        <figure class="panel-figure">
+          <svg viewBox="0 0 520 330" role="img" aria-label="Разрез модуля v2: воздух входит через моховую кассету и влагоудерживающий слой во внутренний герметичный канал, вентилятор в верхней грани выбрасывает его вверх">
+            <!-- корпус -->
+            <rect x="70" y="70" width="330" height="210" rx="10" fill="#f5f6f1" stroke="#141916" stroke-width="2"/>
+            <!-- предфильтр -->
+            <rect x="70" y="92" width="10" height="166" fill="#eceee6" stroke="#5f6961" stroke-dasharray="3 3"/>
+            <!-- кассета -->
+            <rect x="80" y="92" width="58" height="166" fill="#dfe8d0" stroke="#5f7f34" stroke-width="1.5"/>
+            <g fill="#5f7f34">
+              <circle cx="96" cy="108" r="8"/><circle cx="121" cy="120" r="9"/><circle cx="98" cy="138" r="9"/><circle cx="123" cy="154" r="8"/>
+              <circle cx="96" cy="172" r="8"/><circle cx="121" cy="190" r="9"/><circle cx="99" cy="208" r="9"/><circle cx="122" cy="228" r="8"/><circle cx="97" cy="244" r="7"/>
+            </g>
+            <!-- губка -->
+            <rect x="138" y="92" width="20" height="166" fill="#c6dca6" fill-opacity="0.6" stroke="#87a85a"/>
+            <g stroke="#87a85a" stroke-width="1"><path d="M143 100v150M148 100v150M153 100v150"/></g>
+            <!-- поток -->
+            <g stroke="#1b4332" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path class="flow-dash" d="M10 125H70"/>
+              <path class="flow-dash" d="M10 175H70"/>
+              <path class="flow-dash" d="M10 225H70"/>
+              <path class="flow-dash" d="M160 125H250Q300 125 300 90V40"/>
+              <path class="flow-dash" d="M160 175H270Q300 175 300 140"/>
+              <path class="flow-dash" d="M160 225H280Q300 225 300 190"/>
+              <path class="flow-dash" d="M300 40V14"/>
+            </g>
+            <g fill="#1b4332"><path d="M60 119l12 6-12 6z"/><path d="M60 169l12 6-12 6z"/><path d="M60 219l12 6-12 6z"/><path d="M294 18l6-12 6 12z"/></g>
+            <!-- вентилятор -->
+            <rect x="264" y="56" width="72" height="28" rx="6" fill="#0d261c"/>
+            <g transform="translate(300 70)">
+              <g class="fan-spin" fill="#b8f56b">
+                <path d="M0 0C3-9 9-10 10-6S4 0 0 0Z"/><path d="M0 0C9 3 10 9 6 10S0 4 0 0Z"/>
+                <path d="M0 0C-3 9-9 10-10 6S-4 0 0 0Z"/><path d="M0 0C-9-3-10-9-6-10S0-4 0 0Z"/>
+              </g>
+            </g>
+            <!-- электроника -->
+            <rect x="350" y="200" width="42" height="72" rx="6" fill="#141916"/>
+            <rect x="358" y="212" width="26" height="8" rx="2" fill="#b8f56b" fill-opacity="0.7"/>
+            <!-- подписи -->
+            <g font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" fill="#3c453f">
+              <text x="72" y="300">1 · кассета с мхом</text>
+              <text x="210" y="300">2 · губка</text>
+              <text x="310" y="300">3 · герметичный канал</text>
+              <text x="348" y="54">4 · вентилятор</text>
+              <text x="22" y="66">предфильтр</text>
+            </g>
+            <path d="M52 70 L74 90" stroke="#5f6961" stroke-width="1"/>
+          </svg>
+          <figcaption>Схема принципа, не чертёж: пропорции условные. Узлы спроектированы, в железе их пока нет.</figcaption>
+        </figure>
+      </article>
+
+      <article class="card reveal" data-delay="1">
+        <div class="panel-head">
+          <h3>Контур полива</h3>
+          <span class="chip chip--done">v1 · works</span>
+        </div>
+        <figure class="panel-figure">
+          <svg viewBox="0 0 400 340" role="img" aria-label="Контур полива: помпа подаёт воду из бака к мху, лишняя вода уходит в дренаж">
+            <g stroke="#87a85a" stroke-width="2.2" fill="none" stroke-linecap="round">
+              <path class="flow-dash--slow" d="M130 100 H270"/>
+              <path class="flow-dash--slow" d="M318 148 V212"/>
+              <path class="flow-dash--slow" d="M270 260 H130"/>
+            </g>
+            <g fill="#87a85a">
+              <path d="M264 94l12 6-12 6z"/><path d="M312 206l6 12 6-12z"/><path d="M136 254l-12 6 12 6z"/>
+            </g>
+            <g font-family="Manrope, Segoe UI, Arial, sans-serif" font-weight="600" font-size="15" fill="#141916" text-anchor="middle">
+              <text x="82" y="36">Бак</text>
+              <text x="318" y="36">Помпа</text>
+              <text x="318" y="330">Полив мха</text>
+              <text x="82" y="330">Дренаж</text>
+            </g>
+            <g transform="translate(82 100)">
+              <circle r="44" fill="#fff" stroke="#d9ddd2"/>
+              <path d="M-14-14h28v24a4 4 0 0 1-4 4h-20a4 4 0 0 1-4-4Z" fill="#dce9f0" stroke="#365c6b" stroke-width="1.6"/>
+              <path d="M-14-2h28" stroke="#365c6b" stroke-width="1.2"/>
+            </g>
+            <g transform="translate(318 100)">
+              <circle r="44" fill="#0d261c"/>
+              <circle r="14" fill="none" stroke="#b8f56b" stroke-width="1.8"/>
+              <path d="M-5-7l12 7-12 7z" fill="#b8f56b"/>
+            </g>
+            <g transform="translate(318 260)">
+              <circle r="44" fill="#fff" stroke="#d9ddd2"/>
+              <circle cx="-7" cy="5" r="7" fill="#5f7f34"/><circle cx="7" cy="7" r="8" fill="#87a85a"/><circle cx="0" cy="-6" r="7" fill="#5f7f34"/>
+              <path d="M-12-24v5M0-28v5M12-24v5" stroke="#365c6b" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(82 260)">
+              <circle r="44" fill="#fff" stroke="#d9ddd2"/>
+              <path d="M-16-10h32l-12 14v10h-8V4Z" fill="none" stroke="#365c6b" stroke-width="1.6" stroke-linejoin="round"/>
+            </g>
+          </svg>
+          <figcaption>Помпа подаёт воду из бака к мху, лишняя вода уходит в дренаж. Мох не нужно увлажнять руками.</figcaption>
+        </figure>
+      </article>
+    </div>
+
+    <details class="more reveal">
+      <summary>Подробнее: разрез конструкции и электрическая схема</summary>
+      <div class="more-body">
+        <div class="grid-2">
+          <figure class="photo">
+            <picture>
+              <source srcset="images/v1-cross-section.webp" type="image/webp">
+              <img src="images/v1-cross-section.jpg" width="878" height="498" loading="lazy" decoding="async"
+                   alt="3D-разрез модуля: мох за решёткой, губка, бак для воды, дренажная система, дисплей, съёмный блок розетки или лампочки">
+            </picture>
+            <figcaption>3D-разрез конструкции: мох, губка, бак, дренаж, дисплей</figcaption>
+          </figure>
+          <figure class="photo">
+            <picture>
+              <source srcset="images/v1-electronics.webp" type="image/webp">
+              <img src="images/v1-electronics.jpg" width="878" height="501" loading="lazy" decoding="async"
+                   alt="Схема и макет электрического соединения, блок мониторинга и соединений">
+            </picture>
+            <figcaption>Схема электрических соединений и блок мониторинга</figcaption>
+          </figure>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= 4. PROTOTYPE V1 ================= -->
+<section class="section" id="prototype" data-nav="prototype" aria-labelledby="proto-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Prototype v1 · 2024</p>
+      <h2 class="h2" id="proto-title">Что уже создано</h2>
+      <p class="lead">Настольный прототип собран и работает: он держит мох живым автоматически и отслеживает состояние среды.</p>
+    </div>
+
+    <div class="proto-grid">
+      <div class="photo-stack reveal">
+        <figure class="photo">
+          <picture>
+            <source srcset="images/prototype-front.webp" type="image/webp">
+            <img src="images/prototype-front.jpg" width="819" height="446" loading="lazy" decoding="async"
+                 alt="Прототип v1 спереди: блок управления с синим дисплеем, корпус с ячейками живого мха, выдвинутая кассета">
+          </picture>
+          <figcaption>Кассеты с живым мхом, блок управления с дисплеем</figcaption>
+        </figure>
+        <figure class="photo">
+          <picture>
+            <source srcset="images/prototype-side.webp" type="image/webp">
+            <img src="images/prototype-side.jpg" width="878" height="990" loading="lazy" decoding="async" style="aspect-ratio:16/10;object-position:50% 35%"
+                 alt="Прототип v1 сбоку: корпус с решёткой, за ней мох, на боковой грани датчик температуры и влажности, USB-кабель">
+          </picture>
+          <figcaption>Корпус в сборе, датчик на боковой грани</figcaption>
+        </figure>
+      </div>
+
+      <div class="reveal" data-delay="1">
+        <ul class="checklist" aria-label="Что работает в прототипе v1">
+          <li>Корпус</li>
+          <li>Живой мох</li>
+          <li>Автоматический полив</li>
+          <li>Бак и дренаж</li>
+          <li>Датчики температуры и влажности</li>
+          <li>Датчик давления</li>
+          <li>Электроника</li>
+          <li>Мониторинг</li>
+          <li>Дисплей</li>
+        </ul>
+
+        <div class="warning" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.5v.01"/></svg>
+          <div>
+            <strong>Чего в v1 нет</strong>
+            <p>В v1 отсутствуют вентилятор и герметичный воздушный тракт. Поэтому этот прототип ещё не позволяет измерять эффективность фильтрации.</p>
+          </div>
+        </div>
+
+        <details class="more">
+          <summary>Подробнее о сборке v1</summary>
+          <div class="more-body">
+            <ul>
+              <li>Корпус напечатан из переработанного пластика по собственной 3D-модели.</li>
+              <li>Сменные кассеты с живым мхом и губкой, которая держит влагу.</li>
+              <li>Полив: бак, помпа, дренажная система.</li>
+              <li>Датчики температуры, влажности и давления; блок управления на Arduino.</li>
+              <li>Дисплей, подсветка, съёмный блок розеток.</li>
+            </ul>
+            <p>Прототип изготовлен на оборудовании школьной лаборатории.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. VERSION V2 ================= -->
+<section class="section section--dark v2" id="v2" data-nav="prototype" aria-labelledby="v2-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Version v2</p>
+      <h2 class="h2" id="v2-title">Конфигурация, которую можно испытать</h2>
+      <p class="lead">v1 показал, что мох можно содержать автоматически. v2 спроектирован, чтобы поток воздуха можно было задать и измерить.</p>
+      <p class="status-stamp" lang="en"><span>DESIGNED</span><span>NOT YET BUILT</span></p>
+    </div>
+
+    <div class="v2-grid">
+      <figure class="blueprint reveal">
+        <svg viewBox="0 0 640 430" role="img" aria-label="Схема-концепт версии v2: предфильтр, сменная моховая кассета, герметичный канал, вентилятор с регулируемым потоком, защищённый бокс электроники и точки измерения до и после кассеты">
+          <defs>
+            <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <path d="M0 0V6" stroke="#8a9c8c" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <g fill="none" stroke="#6f8a73" stroke-width="1" stroke-dasharray="2 4" opacity="0.7">
+            <path d="M80 40V400M480 40V400M40 80H600M40 360H600"/>
+          </g>
+          <!-- корпус -->
+          <rect x="80" y="80" width="400" height="280" rx="6" fill="none" stroke="#eef3ea" stroke-width="2"/>
+          <!-- предфильтр (4) -->
+          <rect x="80" y="110" width="12" height="220" fill="url(#hatch)" stroke="#eef3ea" stroke-width="1.2"/>
+          <!-- кассета (3) -->
+          <rect x="92" y="110" width="78" height="220" fill="rgba(135,168,90,0.14)" stroke="#b8f56b" stroke-width="1.5"/>
+          <path d="M92 110l78 220M170 110l-78 220" stroke="#b8f56b" stroke-width="1" opacity="0.5"/>
+          <!-- губка -->
+          <rect x="170" y="110" width="18" height="220" fill="rgba(198,220,166,0.12)" stroke="#8a9c8c"/>
+          <!-- герметичный канал (2) -->
+          <path d="M188 110H330V80M188 330H390V80" fill="none" stroke="#eef3ea" stroke-width="1.5"/>
+          <g stroke="#eef3ea" stroke-width="3" stroke-linecap="round"><path d="M188 110h6M188 330h6M330 84v6M390 84v6"/></g>
+          <!-- поток -->
+          <g stroke="#b8f56b" stroke-width="2" fill="none" stroke-linecap="round">
+            <path class="flow-dash" d="M20 160H80"/><path class="flow-dash" d="M20 220H80"/><path class="flow-dash" d="M20 280H80"/>
+            <path class="flow-dash" d="M190 160H300Q360 160 360 110V20"/>
+            <path class="flow-dash" d="M190 220H320Q360 220 360 180"/>
+            <path class="flow-dash" d="M190 280H340Q360 280 360 250"/>
+          </g>
+          <g fill="#b8f56b"><path d="M70 154l12 6-12 6z"/><path d="M70 214l12 6-12 6z"/><path d="M70 274l12 6-12 6z"/><path d="M354 24l6-12 6 12z"/></g>
+          <!-- вентилятор (1) -->
+          <rect x="325" y="60" width="70" height="30" rx="4" fill="#0d261c" stroke="#b8f56b" stroke-width="1.5"/>
+          <g transform="translate(360 75)"><g class="fan-spin" fill="#b8f56b">
+            <path d="M0 0C3-9 9-10 10-6S4 0 0 0Z"/><path d="M0 0C9 3 10 9 6 10S0 4 0 0Z"/>
+            <path d="M0 0C-3 9-9 10-10 6S-4 0 0 0Z"/><path d="M0 0C-9-3-10-9-6-10S0-4 0 0Z"/>
+          </g></g>
+          <!-- электроника (5) -->
+          <rect x="412" y="250" width="56" height="94" rx="4" fill="#0d261c" stroke="#9fd3e6" stroke-width="1.5"/>
+          <path d="M412 262h56" stroke="#9fd3e6" stroke-width="1"/>
+          <rect x="422" y="274" width="36" height="10" rx="2" fill="#9fd3e6" opacity="0.5"/>
+          <path d="M430 300h20M430 310h20M430 320h14" stroke="#9fd3e6" stroke-width="1.2"/>
+          <!-- точки измерения (6) -->
+          <g fill="#0d261c" stroke="#f0b46a" stroke-width="1.5">
+            <circle cx="50" cy="120" r="7"/><circle cx="360" cy="40" r="7"/>
+          </g>
+          <path d="M50 127V150M360 47V52" stroke="#f0b46a" stroke-dasharray="2 2"/>
+          <!-- метки -->
+          <g font-family="JetBrains Mono, Consolas, monospace" font-size="12" fill="#eef3ea">
+            <g><circle cx="410" cy="75" r="11" fill="#b8f56b"/><text x="410" y="79" text-anchor="middle" fill="#0d261c" font-weight="600">1</text></g>
+            <g><circle cx="260" cy="344" r="11" fill="#b8f56b"/><text x="260" y="348" text-anchor="middle" fill="#0d261c" font-weight="600">2</text></g>
+            <g><circle cx="131" cy="96" r="11" fill="#b8f56b"/><text x="131" y="100" text-anchor="middle" fill="#0d261c" font-weight="600">3</text></g>
+            <g><circle cx="86" cy="96" r="11" fill="#b8f56b"/><text x="86" y="100" text-anchor="middle" fill="#0d261c" font-weight="600">4</text></g>
+            <g><circle cx="440" cy="236" r="11" fill="#b8f56b"/><text x="440" y="240" text-anchor="middle" fill="#0d261c" font-weight="600">5</text></g>
+            <g><circle cx="24" cy="120" r="11" fill="#f0b46a"/><text x="24" y="124" text-anchor="middle" fill="#0d261c" font-weight="600">6</text></g>
+            <text x="500" y="160" fill="#8a9c8c" font-size="11">AIRFLOW → UP</text>
+            <text x="500" y="178" fill="#8a9c8c" font-size="11">SEALED PATH</text>
+            <text x="500" y="196" fill="#8a9c8c" font-size="11">NO BYPASS</text>
+          </g>
+        </svg>
+        <figcaption>Схема-концепт v2 для объяснения узлов. Не CAD-модель и не рендер; размеры не указаны.</figcaption>
+      </figure>
+
+      <ol class="changes reveal" data-delay="1" aria-label="Основные изменения в версии v2">
+        <li><span class="idx">01 →</span><div><span class="en">Controllable fan</span><strong>Вентилятор с регулируемым потоком</strong><p>Задаёт и удерживает расход воздуха.</p></div></li>
+        <li><span class="idx">02 →</span><div><span class="en">Sealed airflow</span><strong>Герметичный воздушный тракт</strong><p>Щели закрыты: воздух идёт сквозь мох, а не мимо.</p></div></li>
+        <li><span class="idx">03 →</span><div><span class="en">Replaceable cassette</span><strong>Сменная кассета</strong><p>Вынимается без разборки секции; поддон под лишнюю воду.</p></div></li>
+        <li><span class="idx">04 →</span><div><span class="en">Pre-filter</span><strong>Предфильтр</strong><p>Сетка от пуха и крупного мусора перед кассетой.</p></div></li>
+        <li><span class="idx">05 →</span><div><span class="en">Protected electronics</span><strong>Защищённая электроника</strong><p>Отдельный бокс, изолированный от влаги.</p></div></li>
+        <li><span class="idx">06 →</span><div><span class="en">Testable configuration</span><strong>Тестируемая конфигурация</strong><p>Один корпус для трёх режимов испытаний при одинаковом расходе.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. ГИПОТЕЗА → ЭКСПЕРИМЕНТ ================= -->
+<section class="section" id="testing" data-nav="testing" aria-labelledby="test-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Hypothesis → Experiment</p>
+      <h2 class="h2" id="test-title">Не обещаем. Проверяем.</h2>
+    </div>
+
+    <div class="he-grid">
+      <article class="card he-card he-card--hyp reveal">
+        <span class="tag">HYPOTHESIS</span>
+        <p class="big">Прохождение воздуха через живую моховую кассету может увеличить улавливание частиц.</p>
+        <p class="foot">Это гипотеза. Измерений ещё не было.</p>
+      </article>
+
+      <div class="he-arrow" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20h26m-9-9 9 9-9 9"/></svg>
+      </div>
+
+      <article class="card he-card reveal" data-delay="1">
+        <span class="tag">EXPERIMENT</span>
+        <p style="margin:0 0 18px;color:var(--ink-2)">Сравниваются три конфигурации при <strong>одинаковом измеренном</strong> <span class="term"><button type="button" aria-describedby="tip-flow">расходе воздуха</button><span role="tooltip" id="tip-flow">Объём воздуха, проходящий через тракт за единицу времени. Во всех режимах он должен быть одинаковым, иначе сравнение некорректно.</span></span>:</p>
+        <ol class="configs">
+          <li><span class="n">01</span><div><strong>Пустой тракт</strong><span class="en">Empty channel</span></div><span class="role">базовая линия</span></li>
+          <li class="is-control"><span class="n">02</span><div><strong>Влажная пористая кассета без мха</strong><span class="en">Wet porous cassette</span></div><span class="role">контроль</span></li>
+          <li class="is-target"><span class="n">03</span><div><strong>Кассета с живым мхом</strong><span class="en">Living moss cassette</span></div><span class="role">проверяемый</span></li>
+        </ol>
+        <div class="insight">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 11v5"/></svg>
+          <p><strong>Зачем режим 02.</strong> Любая мокрая пористая вставка может задерживать частицы. Сравнение 03 с 02 отделяет эффект самого мха от эффекта обычной влажной пористой поверхности.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="metrics-head reveal">
+      <h3>Что планируем измерять</h3>
+      <span class="chip chip--pending">Данных пока нет</span>
+    </div>
+
+    <div class="metrics reveal">
+      <div class="metric">
+        <div class="metric-top"><strong><span class="term"><button type="button" aria-describedby="tip-pm">PM2.5</button><span role="tooltip" id="tip-pm">Взвешенные частицы диаметром до 2,5 мкм.</span></span> removal</strong><span>до / после</span></div>
+        <svg viewBox="0 0 240 90" aria-hidden="true"><path d="M20 8V76H232" fill="none" stroke="#c7ccbf" stroke-width="1.5"/><path d="M20 30H232M20 53H232" stroke="#d9ddd2" stroke-dasharray="3 5"/></svg>
+        <span class="nodata">Появится после испытаний</span>
+      </div>
+      <div class="metric">
+        <div class="metric-top"><strong><span class="term"><button type="button" aria-describedby="tip-dp">Pressure drop</button><span role="tooltip" id="tip-dp">Перепад давления на кассете: насколько она сопротивляется потоку. От него зависит, какой вентилятор нужен.</span></span></strong><span>Па</span></div>
+        <svg viewBox="0 0 240 90" aria-hidden="true"><path d="M20 8V76H232" fill="none" stroke="#c7ccbf" stroke-width="1.5"/><path d="M20 30H232M20 53H232" stroke="#d9ddd2" stroke-dasharray="3 5"/></svg>
+        <span class="nodata">Появится после испытаний</span>
+      </div>
+      <div class="metric">
+        <div class="metric-top"><strong>Airflow</strong><span>м³/ч</span></div>
+        <svg viewBox="0 0 240 90" aria-hidden="true"><path d="M20 8V76H232" fill="none" stroke="#c7ccbf" stroke-width="1.5"/><path d="M20 30H232M20 53H232" stroke="#d9ddd2" stroke-dasharray="3 5"/></svg>
+        <span class="nodata">Появится после испытаний</span>
+      </div>
+      <div class="metric">
+        <div class="metric-top"><strong>Humidity</strong><span>% RH</span></div>
+        <svg viewBox="0 0 240 90" aria-hidden="true"><path d="M20 8V76H232" fill="none" stroke="#c7ccbf" stroke-width="1.5"/><path d="M20 30H232M20 53H232" stroke="#d9ddd2" stroke-dasharray="3 5"/></svg>
+        <span class="nodata">Появится после испытаний</span>
+      </div>
+      <div class="metric">
+        <div class="metric-top"><strong>Energy consumption</strong><span>Вт</span></div>
+        <svg viewBox="0 0 240 90" aria-hidden="true"><path d="M20 8V76H232" fill="none" stroke="#c7ccbf" stroke-width="1.5"/><path d="M20 30H232M20 53H232" stroke="#d9ddd2" stroke-dasharray="3 5"/></svg>
+        <span class="nodata">Появится после испытаний</span>
+      </div>
+      <div class="metric">
+        <div class="metric-top"><strong>Water loss</strong><span>потеря влаги</span></div>
+        <svg viewBox="0 0 240 90" aria-hidden="true"><path d="M20 8V76H232" fill="none" stroke="#c7ccbf" stroke-width="1.5"/><path d="M20 30H232M20 53H232" stroke="#d9ddd2" stroke-dasharray="3 5"/></svg>
+        <span class="nodata">Появится после испытаний</span>
+      </div>
+    </div>
+
+    <p class="note reveal" style="margin:14px 0 0">Дополнительно фиксируется шум. Набор метрик уточняется вместе с методикой испытаний.</p>
+
+    <div class="not-claimed reveal">
+      <p class="note"><strong>Что мы не заявляем.</strong> Пока нет измерений, мы не говорим о действии на:</p>
+      <ul aria-label="Эффекты, которые проект не заявляет">
+        <li>аллергены</li><li>бактерии и микроорганизмы</li><li>CO₂</li><li>газы</li><li>запахи</li><li>доказанную очистку воздуха</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. СТАТУС + ROADMAP ================= -->
+<section class="section section--alt" id="roadmap" data-nav="roadmap" aria-labelledby="road-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Project status · Roadmap</p>
+      <h2 class="h2" id="road-title">Где проект сейчас</h2>
+    </div>
+
+    <div class="dash reveal" role="region" aria-label="Статус проекта">
+      <div class="dash-bar">
+        <span>ecozabor / status</span>
+        <span class="live"><i aria-hidden="true"></i>4 of 9 done</span>
+      </div>
+      <div class="dash-meter" aria-hidden="true">
+        <i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="designed"></i><i></i><i></i><i></i><i></i>
+      </div>
+      <ul class="dash-list" lang="en">
+        <li>Hardware prototype <span class="st st--done">✓ Done</span></li>
+        <li>Automatic irrigation <span class="st st--done">✓ Done</span></li>
+        <li>Sensors <span class="st st--done">✓ Done</span></li>
+        <li>Monitoring <span class="st st--done">✓ Done</span></li>
+        <li>Airflow system <span class="st st--designed">◐ Designed</span></li>
+        <li>v2 prototype <span class="st st--pending">○ Pending</span></li>
+        <li>Controlled experiment <span class="st st--pending">○ Pending</span></li>
+        <li>Indoor pilot <span class="st st--pending">○ Pending</span></li>
+        <li>Outdoor production <span class="st st--future">◌ Future</span></li>
+      </ul>
+    </div>
+
+    <ol class="timeline reveal" aria-label="Дорожная карта">
+      <li class="is-done"><span class="dot"></span><span class="when">2024</span><strong>Prototype v1</strong><p>Концепция, сборка прототипа, защита на конкурсах проектных работ</p></li>
+      <li class="is-done"><span class="dot"></span><span class="when">2026</span><strong>Engineering &amp; redesign</strong><p>Работа возобновлена: воздушный тракт, план испытаний, смета</p></li>
+      <li class="is-done"><span class="dot"></span><span class="when">2026</span><strong>Version v2 design</strong><p>Вентилятор, герметичный тракт, предфильтр, защищённая электроника</p></li>
+      <li class="is-next"><span class="dot"></span><span class="when">NEXT</span><strong>Build v2</strong><p>Собрать испытательную конфигурацию</p></li>
+      <li class="is-next"><span class="dot"></span><span class="when">NEXT</span><strong>Controlled testing</strong><p>Три режима при одинаковом расходе</p></li>
+      <li class="is-next"><span class="dot"></span><span class="when">NEXT</span><strong>Indoor pilot</strong><p>Если испытания подтвердят гипотезу</p></li>
+      <li class="is-future"><span class="dot"></span><span class="when">FUTURE</span><strong>Outdoor version</strong><p>При появлении производственного партнёра</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= 8. APPLICATIONS ================= -->
+<section class="section" id="applications" data-nav="applications" aria-labelledby="app-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Applications</p>
+      <h2 class="h2" id="app-title">Где это может применяться</h2>
+      <p class="lead">Это потенциальные сценарии. Ни один модуль пока не установлен на реальной площадке.</p>
+    </div>
+
+    <div class="use-grid">
+      <article class="card use-card reveal">
+        <div class="top">
+          <h3>Интерьер</h3>
+          <span class="chip chip--done">Current direction</span>
+        </div>
+        <ul class="use-list">
+          <li>Университеты</li><li>Бизнес-центры</li><li>Торговые центры</li><li>Офисы</li><li>Холлы</li><li>Общественные пространства</li><li>Зонирование помещений</li>
+        </ul>
+        <figure class="use-media">
+          <img src="images/concept-indoor-lobby.svg" width="1200" height="620" loading="lazy" decoding="async"
+               alt="Иллюстрация: ограждение из трёх моховых секций в вестибюле, воздух втягивается сквозь мох, вентиляторы в крышках выбрасывают его вверх">
+          <figcaption>Иллюстрация конструкции, а не смонтированный объект</figcaption>
+        </figure>
+      </article>
+
+      <article class="card use-card use-card--future reveal" data-delay="1">
+        <div class="top">
+          <h3>Улица</h3>
+          <span class="chip chip--future">Future concept</span>
+        </div>
+        <ul class="use-list">
+          <li>Городские ограждения</li><li>Парковые пространства</li><li>Территории около зданий</li>
+        </ul>
+        <div class="use-pair">
+          <figure class="use-media use-media--concept">
+            <picture>
+              <source srcset="images/concept-outdoor-street.webp" type="image/webp">
+              <img src="images/concept-outdoor-street.jpg" width="731" height="456" loading="lazy" decoding="async"
+                   alt="3D-модель: ограждение из моховых модулей вдоль здания и проезда">
+            </picture>
+            <figcaption>3D-модель, 2024</figcaption>
+          </figure>
+          <figure class="use-media use-media--concept">
+            <picture>
+              <source srcset="images/concept-outdoor-park.webp" type="image/webp">
+              <img src="images/concept-outdoor-park.jpg" width="744" height="477" loading="lazy" decoding="async"
+                   alt="3D-модель: моховые секции со скамейками вдоль парковой дорожки">
+            </picture>
+            <figcaption>3D-модель, 2024</figcaption>
+          </figure>
+        </div>
+      </article>
+    </div>
+
+    <!-- Indoor / Outdoor -->
+    <div class="section-head reveal" style="margin:clamp(72px,9vw,112px) 0 0">
+      <p class="eyebrow">Indoor first</p>
+      <h2 class="h2">Почему начинаем с интерьера</h2>
+    </div>
+    <div class="io-grid" style="margin-top:clamp(32px,4vw,48px)">
+      <article class="card io-card io-card--in reveal">
+        <h3>Indoor <span class="chip chip--done">Сейчас</span></h3>
+        <ul class="io-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Испытания возможны на ближайшем этапе</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Контролируемая температура</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Проще производство: корпус можно изготовить самостоятельно</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Проще обслуживание</li>
+        </ul>
+      </article>
+      <article class="card io-card io-card--out reveal" data-delay="1">
+        <h3>Outdoor <span class="chip chip--future">Позже</span></h3>
+        <p class="muted" style="margin:-6px 0 8px;font-size:15px">Требует решения вопросов:</p>
+        <ul class="io-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>Морозостойкость</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>Осадки</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>Замерзание воды в баке</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>Антивандальность</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>Сезонное состояние мха</li>
+        </ul>
+        <p class="note" style="margin:14px 0 0">Для полноразмерных уличных секций также нужно промышленное производство.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 9. ЭКОНОМИКА ПРОТОТИПА ================= -->
+<section class="section section--alt" id="economics" data-nav="applications" aria-labelledby="econ-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Prototype economics</p>
+      <h2 class="h2" id="econ-title">Из чего складывается стоимость</h2>
+    </div>
+
+    <div class="econ-grid">
+      <article class="card total-card reveal">
+        <span class="label">Оценка материалов, 2024</span>
+        <p class="sum">7 285 ₽</p>
+        <p class="sub">материалы полноразмерной секции 1,6 × 0,5 м</p>
+        <p class="caveat">Это стоимость материалов ранней конструкции, а не финальная себестоимость серийного продукта. Сборка, печать, доставка, монтаж и обслуживание сюда не входят.</p>
+      </article>
+
+      <article class="card reveal" data-delay="1">
+        <div class="stack-bar" role="img" aria-label="Доли статей в стоимости материалов: мох 66 процентов, губка 16 процентов, остальное около 18 процентов">
+          <span style="flex:4800;background:#1b4332"></span>
+          <span style="flex:1200;background:#5f7f34"></span>
+          <span style="flex:400;background:#87a85a"></span>
+          <span style="flex:275;background:#a9c47f"></span>
+          <span style="flex:250;background:#c6dca6"></span>
+          <span style="flex:240;background:#9fb5a3"></span>
+          <span style="flex:120;background:#c7ccbf"></span>
+        </div>
+        <ul class="cost-list">
+          <li><i style="background:#1b4332"></i><span>Мох, 1,6 × 0,5 м</span><span class="pct">66%</span><span class="rub">4 800 ₽</span></li>
+          <li><i style="background:#5f7f34"></i><span>Влагоудерживающая губка</span><span class="pct">16%</span><span class="rub">1 200 ₽</span></li>
+          <li><i style="background:#87a85a"></i><span>Розетки, 2 шт.</span><span class="pct">5%</span><span class="rub">400 ₽</span></li>
+          <li><i style="background:#a9c47f"></i><span>Лампочки, 2 шт.</span><span class="pct">4%</span><span class="rub">275 ₽</span></li>
+          <li><i style="background:#c6dca6"></i><span>Датчик влажности и температуры</span><span class="pct">3%</span><span class="rub">250 ₽</span></li>
+          <li><i style="background:#9fb5a3"></i><span>Каркас из переработанного пластика, 12 кг</span><span class="pct">3%</span><span class="rub">240 ₽</span></li>
+          <li><i style="background:#c7ccbf"></i><span>Датчик давления</span><span class="pct">2%</span><span class="rub">120 ₽</span></li>
+        </ul>
+        <p class="note" style="margin:16px 0 0">Самая дорогая позиция — мох. Сам прототип изготовлен на оборудовании школьной лаборатории. Проприетарного расходника нет.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10. PARTNERSHIP ================= -->
+<section class="section" id="partnership" data-nav="partnership" aria-labelledby="partner-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Partnership</p>
+      <h2 class="h2" id="partner-title">Следующий этап требует партнёров</h2>
+      <p class="lead">Сборку v2, испытания и техдокументацию берём на себя. Результат зафиксируем открыто, в том числе отрицательный.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card partner-card reveal">
+        <div class="partner-top">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span>
+          <span class="num">01</span>
+        </div>
+        <span class="tag">TESTING EXPERTISE</span>
+        <h3>Методика испытаний</h3>
+        <p>Ищем экспертизу по проектированию корректной методики испытаний и критерия «продолжаем / останавливаемся».</p>
+      </article>
+      <article class="card partner-card reveal" data-delay="1">
+        <div class="partner-top">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5M9 10h.01M15 10h.01"/></svg></span>
+          <span class="num">02</span>
+        </div>
+        <span class="tag">PILOT SITE</span>
+        <h3>Площадка для пилота</h3>
+        <p>Ищем площадку для будущего пилотного интерьерного модуля: холл, вестибюль или общественное пространство.</p>
+      </article>
+      <article class="card partner-card reveal" data-delay="2">
+        <div class="partner-top">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V10l5 3V10l5 3V10l5 3V4h3v16Z"/></svg></span>
+          <span class="num">03</span>
+        </div>
+        <span class="tag">BUSINESS / MANUFACTURING</span>
+        <h3>Цена и производство</h3>
+        <p>Ищем помощь с проверкой ценовой гипотезы и будущим производством корпусов малой серией.</p>
+      </article>
+    </div>
+
+    <div class="partner-cta reveal">
+      <a class="btn btn--dark" href="#contact">
+        Обсудить сотрудничество
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <span class="muted" style="font-size:15px">Ответим лично — это не форма, а прямой контакт автора.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 11. AUTHOR ================= -->
+<section class="section section--alt" id="about" data-nav="about" aria-labelledby="about-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">About</p>
+      <h2 class="h2" id="about-title">Кто делает проект</h2>
+    </div>
+
+    <div class="about-grid">
+      <article class="card reveal">
+        <div class="founder">
+          <!-- Заменить на фото автора: <img class="avatar" src="images/author.jpg" alt="Эрик Шагинян"> -->
+          <div class="avatar" aria-hidden="true">ЭШ</div>
+          <div>
+            <h3>Эрик Шагинян</h3>
+            <p class="role" lang="en">Founder / Project Author</p>
+            <p>Проект начат в 2024 году как проектная работа в лицее-интернате ШИЛИ, Калининград. Автор отвечает за разработку версии v2 и проведение стендовых испытаний.</p>
+            <ul class="skills" lang="en" aria-label="Что сделал автор">
+              <li>Construction</li><li>3D modelling</li><li>Electronics</li><li>Automatic irrigation</li><li>Prototype development</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <div class="side-stack">
+        <article class="card side-card reveal" data-delay="1">
+          <h3>Поддержка</h3>
+          <ul class="support-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>При поддержке министерства Калининградской области</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Одобрено министром промышленности РФ</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Одобрено министерством образования Калининградской области</li>
+          </ul>
+        </article>
+
+        <article class="card side-card reveal" data-delay="2">
+          <h3>Благодарность</h3>
+          <p style="margin:0 0 14px;font-size:15px;color:var(--ink-2)">За экспертную поддержку на этапе разработки первого прототипа:</p>
+          <ul class="expert-list">
+            <li><strong>Эвелина Ойбековна Глазунова</strong>учитель биологии ШИЛИ</li>
+            <li><strong>Антон Михайлович Гайдученок</strong>преподаватель-инженер Морского Кванториума</li>
+          </ul>
+          <p class="fine">Эксперты консультировали проект и не входят в команду.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 12. CONTACT ================= -->
+<section class="section section--dark contact" id="contact" data-nav="about" aria-labelledby="contact-title">
+  <div class="container">
+    <p class="eyebrow reveal">Contact</p>
+    <h2 class="h2 reveal" id="contact-title">Хотите помочь протестировать EcoZabor?</h2>
+    <p class="lead reveal">Методика испытаний, площадка для пилота, производство или просто честная критика — напишите или позвоните.</p>
+
+    <div class="contact-actions reveal">
+      <a class="btn btn--primary" href="mailto:kuraguga4@gmail.com?subject=EcoZabor%20%E2%80%94%20%D1%81%D0%BE%D1%82%D1%80%D1%83%D0%B4%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m3 5.5 7 5.5 7-5.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        Написать на почту
+      </a>
+      <a class="btn btn--ghost" href="tel:+79521112207">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 3h3l1.5 4-2 1.2a9 9 0 0 0 5.3 5.3L13 11.5l4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A14 14 0 0 1 2.5 4.6 1.5 1.5 0 0 1 4 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        Позвонить
+      </a>
+    </div>
+
+    <div class="contact-lines reveal">
+      <span>Эрик Шагинян</span>
+      <a href="tel:+79521112207">+7 952 111-22-07</a>
+      <span><a href="mailto:kuraguga4@gmail.com">kuraguga4@gmail.com</a> <button class="copy-btn" type="button" data-copy="kuraguga4@gmail.com">копировать</button></span>
+    </div>
+    <p class="visually-hidden" role="status" aria-live="polite" id="copy-status"></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p><strong>ECOZABOR</strong> · 2026</p>
+    <p>Прототип v1 собран. Эффективность улавливания частиц не измерена.</p>
+  </div>
+</footer>
+
+</body>
+</html>
